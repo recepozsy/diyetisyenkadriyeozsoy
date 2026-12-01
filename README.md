@@ -31,10 +31,7 @@ Eski kapak görselleri olmadığı için yazılar **görselsiz** aktarılmışt�
 
 1. `includes/config.example.php` → `includes/config.php` olarak kopyalayın; veritabanı bilgilerini ve Resend API anahtarını girin.
 2. Veritabanını oluşturun: `database.sql` dosyasını phpMyAdmin ile içe aktarın (tablolar + başlangıç blog kategorileri).
-3. İlk yönetici kullanıcısını oluşturun (bkz. `database.sql` sonundaki açıklama):
-   ```bash
-   php -r "echo password_hash('GUCLU_SIFRE', PASSWORD_DEFAULT), PHP_EOL;"
-   ```
+3. İlk yönetici hesabı: tarayıcıda `/yonetim/` adresine gidin. Veritabanında hiç kullanıcı yoksa otomatik olarak **kurulum sayfası** (`/yonetim/kurulum.php`) açılır; kullanıcı adı ve şifre belirleyip hesabı oluşturun. Sayfa ilk hesaptan sonra kendini kapatır, diğer kullanıcılar panelin *Kullanıcılar* sayfasından eklenir.
 4. PHP bağımlılıkları: `composer install`
 5. CSS (yalnızca tasarım değiştiğinde): `npm install && npm run build:css` — derlenmiş `css/tailwind.css` repoda bulunur.
 

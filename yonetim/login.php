@@ -9,6 +9,17 @@ if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true
 
 $error = '';
 
+// Hiç kullanıcı yoksa ilk kurulum sayfasına yönlendir
+require_once __DIR__ . '/../includes/Database.php';
+try {
+    if ((int)(new Database())->fetch("SELECT COUNT(*) AS c FROM users")['c'] === 0) {
+        header("Location: kurulum.php");
+        exit;
+    }
+} catch (Exception $e) {
+    // Bağlantı hatası aşağıdaki giriş denemesinde kullanıcıya gösterilir
+}
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
