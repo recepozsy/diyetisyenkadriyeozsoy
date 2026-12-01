@@ -1,0 +1,41 @@
+RewriteEngine On
+Options -Indexes
+
+ErrorDocument 404 /404.php
+
+# Hassas dosya ve klasörleri dışarıya kapat
+RewriteRule ^(vendor|node_modules)/ - [F,L]
+<FilesMatch "^(config\.php|config\.example\.php|composer\.(json|lock)|package(-lock)?\.json|tailwind\.config\.js|database\.sql|.*\.md)$">
+    Require all denied
+</FilesMatch>
+
+# sitemap.xml dinamik olarak üretilir
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# robots.txt, favicon gibi dosyaları rewrite dışı bırak
+RewriteCond %{REQUEST_URI} ^/(robots\.txt|favicon\.ico)$ [NC]
+RewriteRule .* - [L]
+
+# Yönetim paneli rewrite dışı
+RewriteCond %{REQUEST_URI} ^/yonetim [NC]
+RewriteRule .* - [L]
+
+# Blog kategori sayfası
+RewriteRule ^blog-list/category/([^/]+)/?$ blog-list.php?category_slug=$1 [L,QSA]
+
+# Blog liste sayfası
+RewriteRule ^blog-list/?$ blog-list.php [L,QSA]
+
+# Hizmetler (uzmanlıklar) listesi
+RewriteRule ^uzmanliklar/?$ uzmanliklar.php [L,QSA]
+
+# Hizmet detay sayfası
+RewriteRule ^uzmanlik/([^/]+)/?$ uzmanlik.php?slug=$1 [L,QSA]
+
+# Hizmet yazısı detay sayfası
+RewriteRule ^uzmanlik-yazi/([^/]+)/?$ uzmanlik-yazi.php?slug=$1 [L,QSA]
+
+# Tekil blog yazısı (En altta kalmalı)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^/]+)/?$ blog.php?slug=$1 [L,QSA]

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /yonetim/
+
+Sitemap: https://diyetisyenkadriyeozsoy.com/sitemap.xml

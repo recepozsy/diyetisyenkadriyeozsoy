@@ -1,0 +1,14 @@
+{
+  "name": "diyetisyenkadriyeozsoy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Diyetisyen Kadriye Özsoy tanıtım ve blog web sitesi",
+  "scripts": {
+    "build:css": "tailwindcss -i ./css/input.css -o ./css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./css/input.css -o ./css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.19",
+    "tailwindcss": "^3.4.17"
+  }
+}

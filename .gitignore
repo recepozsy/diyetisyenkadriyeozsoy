@@ -1,0 +1,6 @@
+vendor/
+node_modules/
+includes/config.php
+*.log
+.idea/
+.DS_Store

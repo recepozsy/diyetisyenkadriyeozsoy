@@ -1,0 +1,14 @@
+{
+    "name": "recepozsy/diyetisyenkadriyeozsoy",
+    "description": "Diyetisyen Kadriye Özsoy web sitesi",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-mbstring": "*",
+        "ext-fileinfo": "*",
+        "ext-gd": "*",
+        "guzzlehttp/guzzle": "^7.9",
+        "resend/resend-php": "^1.1",
+        "intervention/image": "^3.11"
+    }
+}
