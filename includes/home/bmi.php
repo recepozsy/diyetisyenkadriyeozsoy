@@ -41,7 +41,7 @@
                     <div class="relative h-4" aria-hidden="true">
                         <span id="bmi-marker" class="absolute -top-1 w-0 h-0 border-x-[7px] border-x-transparent border-b-[9px] border-b-stone-800 -translate-x-1/2 transition-all duration-500" style="left:0"></span>
                     </div>
-                    <p class="mt-3 text-sm text-stone-600">Sonucunuzu birlikte değerlendirmek ister misiniz? <a href="/#contact" class="font-semibold text-emerald-700 hover:underline">Randevu alın →</a></p>
+                    <p class="mt-3 text-sm text-stone-600">Sonucunuzu birlikte değerlendirmek ister misiniz? <a href="/#randevu" class="font-semibold text-emerald-700 hover:underline">Randevu alın →</a></p>
                 </div>
             </div>
         </div>

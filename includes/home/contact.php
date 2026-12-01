@@ -11,7 +11,7 @@ $labelCls    = 'text-xs font-semibold tracking-widest uppercase text-stone-500 m
             <div>
                 <span class="eyebrow">İletişim</span>
                 <h2 class="mt-3 text-3xl lg:text-4xl font-extrabold tracking-tight text-stone-900">Randevu ve bilgi için ulaşın</h2>
-                <p class="mt-4 text-lg text-stone-600 leading-relaxed mb-8">Randevu oluşturmak, danışmanlık süreci hakkında bilgi almak ya da aklınıza takılan bir soruyu sormak için telefon, WhatsApp, e-posta veya iletişim formu üzerinden bana ulaşabilirsiniz.</p>
+                <p class="mt-4 text-lg text-stone-600 leading-relaxed mb-8">Randevu oluşturmak, danışmanlık süreci hakkında bilgi almak ya da aklınıza takılan bir soruyu sormak için online randevu sistemini kullanabilir ya da telefon, WhatsApp veya e-posta ile bana ulaşabilirsiniz.</p>
 
                 <div class="space-y-3">
                     <?php if (site('phone')): ?>
@@ -75,57 +75,80 @@ $labelCls    = 'text-xs font-semibold tracking-widest uppercase text-stone-500 m
                 </div>
             </div>
 
-            <!-- Sağ: harita + form -->
+            <!-- Sağ: randevu + harita -->
             <div class="space-y-6">
+                <?php if (site('appointment_embed')): ?>
+                <!-- DiyetTakip gömülü randevu ekranı -->
+                <div id="randevu" class="scroll-mt-32 bg-white border border-stone-200 rounded-3xl shadow-sm overflow-hidden">
+                    <div class="h-1 bg-gradient-to-r from-emerald-500 via-emerald-600 to-berry-500" aria-hidden="true"></div>
+                    <div class="px-6 pt-6 md:px-8 md:pt-8">
+                        <h3 class="text-xl font-bold text-stone-900">Online Randevu</h3>
+                        <p class="text-sm text-stone-600 mt-1">Size uygun gün ve saati seçerek randevunuzu hemen oluşturun.</p>
+                    </div>
+                    <iframe id="appointment-frame" title="Online randevu - <?= e(site('full_name')) ?>" src="<?= e(site('appointment_embed')) ?>"
+                            class="block w-full border-0 mt-2" style="min-height:640px" loading="lazy"></iframe>
+                    <p class="px-6 pb-5 md:px-8 text-xs text-stone-500">Randevu ekranı açılmıyor mu?
+                        <a href="<?= e(site('appointment_url') ?: site('appointment_embed')) ?>" target="_blank" rel="noopener" class="font-semibold text-emerald-700 hover:underline">Yeni sekmede açın →</a></p>
+                </div>
+                <?php else: ?>
+                <!-- Randevu kartı (gömülü ekran tanımlanana kadar) -->
+                <div id="randevu" class="scroll-mt-32 relative bg-white border border-stone-200 rounded-3xl shadow-sm overflow-hidden">
+                    <div class="h-1 bg-gradient-to-r from-emerald-500 via-emerald-600 to-berry-500" aria-hidden="true"></div>
+                    <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-emerald-100/60 blur-2xl pointer-events-none" aria-hidden="true"></div>
+                    <div class="relative p-6 md:p-8">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span class="eyebrow">Hızlı Randevu</span>
+                                <h3 class="mt-2 text-2xl font-extrabold text-stone-900">Randevunuzu birkaç adımda oluşturun</h3>
+                            </div>
+                            <img src="/images/apple-mark.png" alt="" width="160" height="160" class="hidden sm:block w-14 h-14 shrink-0">
+                        </div>
+                        <p class="mt-3 text-stone-600">Takvimden size uygun gün ve saati seçin, randevunuz anında oluşturulsun.</p>
+
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 text-sm font-semibold">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                                Yüz yüze · <?= e(site('city')) ?>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-berry-50 text-berry-700 text-sm font-semibold">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                Online görüşme
+                            </span>
+                        </div>
+
+                        <ol class="mt-6 space-y-3">
+                            <?php foreach ([
+                                ['Gün ve saati seçin', 'Takvimde boş olan saatlerden size uygun olanı seçin.'],
+                                ['Bilgilerinizi girin', 'Ad, telefon ve görüşme türü bilgilerinizi ekleyin.'],
+                                ['Onayınızı alın', 'Randevu bilgileriniz size iletilir; görüşmede buluşalım.'],
+                            ] as $i => [$t, $d]): ?>
+                            <li class="flex gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-100">
+                                <span class="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-full bg-emerald-700 text-white font-bold"><?= $i + 1 ?></span>
+                                <span>
+                                    <span class="block font-bold text-stone-900"><?= $t ?></span>
+                                    <span class="block text-sm text-stone-600"><?= $d ?></span>
+                                </span>
+                            </li>
+                            <?php endforeach; ?>
+                        </ol>
+
+                        <a href="<?= e(appointment_href()) ?>" <?= appointment_attrs() ?> class="btn-primary w-full mt-6 text-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            Randevu Al
+                        </a>
+                        <?php if (site('whatsapp')): ?>
+                        <p class="mt-4 text-center text-sm text-stone-600">Sorunuz mu var?
+                            <a href="https://wa.me/<?= e(site('whatsapp')) ?>" target="_blank" rel="noopener" class="font-semibold text-emerald-700 hover:underline">WhatsApp'tan yazın →</a></p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+                <?php endif; ?>
+
                 <?php if (site('maps_embed')): ?>
                 <div class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
                     <iframe title="Ofis konumu" src="<?= e(site('maps_embed')) ?>" class="block w-full h-72" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
                 <?php endif; ?>
-
-                <div class="bg-white border border-stone-200 rounded-3xl p-6 md:p-8 shadow-sm">
-                    <h3 class="text-xl font-bold text-stone-900">Bana Yazın</h3>
-                    <p class="text-sm text-stone-600 mt-1 mb-6">Formu doldurun, en kısa sürede size dönüş yapayım.</p>
-                    <form id="contact-form" class="space-y-5">
-                        <!-- Bot tuzağı: gerçek kullanıcılar bu alanı görmez -->
-                        <div class="hidden" aria-hidden="true">
-                            <label for="contact_website">Web siteniz</label>
-                            <input type="text" id="contact_website" name="website" tabindex="-1" autocomplete="off">
-                        </div>
-                        <div class="grid md:grid-cols-2 gap-5">
-                            <div>
-                                <label class="block text-sm text-stone-700 font-semibold mb-2" for="contact_name">Ad Soyad</label>
-                                <input type="text" id="contact_name" name="name" required autocomplete="name" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent" placeholder="Adınız ve soyadınız">
-                            </div>
-                            <div>
-                                <label class="block text-sm text-stone-700 font-semibold mb-2" for="contact_phone">Telefon</label>
-                                <input type="tel" id="contact_phone" name="phone" autocomplete="tel" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent" placeholder="05xx xxx xx xx">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-sm text-stone-700 font-semibold mb-2" for="contact_email">E-posta</label>
-                            <input type="email" id="contact_email" name="email" required autocomplete="email" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent" placeholder="E-posta adresiniz">
-                        </div>
-                        <div>
-                            <label class="block text-sm text-stone-700 font-semibold mb-2" for="contact_subject">Konu</label>
-                            <select id="contact_subject" name="subject" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent">
-                                <option value="Randevu Talebi">Randevu Talebi (Yüz yüze)</option>
-                                <option value="Online Danışmanlık">Online Danışmanlık</option>
-                                <option value="Genel Bilgi">Genel Bilgi</option>
-                                <option value="Diğer">Diğer</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-sm text-stone-700 font-semibold mb-2" for="contact_message">Mesajınız</label>
-                            <textarea id="contact_message" name="message" required rows="4" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent" placeholder="Hedefleriniz veya sorunuz hakkında kısaca bilgi verebilirsiniz..."></textarea>
-                        </div>
-
-                        <div id="contact-response-message" class="hidden rounded-xl p-4 text-sm" role="status" aria-live="polite"></div>
-
-                        <button type="submit" id="contact-submit-btn" class="btn-primary w-full">Mesaj Gönder</button>
-                        <p class="text-xs text-stone-500">Paylaştığınız bilgiler yalnızca size dönüş yapmak amacıyla kullanılır.</p>
-                    </form>
-                </div>
             </div>
         </div>
     </div>

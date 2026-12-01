@@ -49,7 +49,7 @@ $meta = [
                     <h2 class="text-2xl md:text-3xl font-extrabold text-stone-900">Hangi hizmetin size uygun olduğundan emin değil misiniz?</h2>
                     <p class="mt-3 text-stone-600">Kısa bir ön görüşmeyle ihtiyaçlarınızı birlikte değerlendirelim.</p>
                 </div>
-                <a href="<?= e(appointment_href()) ?>" class="btn-primary shrink-0">Randevu Al</a>
+                <a href="<?= e(appointment_href()) ?>" <?= appointment_attrs() ?> class="btn-primary shrink-0">Randevu Al</a>
             </div>
         </div>
     </section>

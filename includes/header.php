@@ -74,7 +74,7 @@ $navItems = [
                 <button type="button" id="header-search-btn" class="w-11 h-11 flex items-center justify-center rounded-full text-stone-600 hover:bg-emerald-50 hover:text-emerald-800 transition" aria-label="Sitede ara">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </button>
-                <a href="<?= e(appointment_href()) ?>" <?= site('appointment_url') ? 'target="_blank" rel="noopener"' : '' ?> class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-700 text-white text-sm font-semibold shadow-sm hover:bg-emerald-800 transition">
+                <a href="<?= e(appointment_href()) ?>" <?= appointment_attrs() ?> class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-700 text-white text-sm font-semibold shadow-sm hover:bg-emerald-800 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     Randevu Al
                 </a>
@@ -121,7 +121,7 @@ $navItems = [
                 <?php endif; ?>
             </div>
 
-            <a href="<?= e(appointment_href()) ?>" class="block mt-3 py-3 text-center bg-emerald-700 text-white rounded-xl shadow hover:bg-emerald-800 transition font-semibold">Randevu Al</a>
+            <a href="<?= e(appointment_href()) ?>" <?= appointment_attrs() ?> class="block mt-3 py-3 text-center bg-emerald-700 text-white rounded-xl shadow hover:bg-emerald-800 transition font-semibold">Randevu Al</a>
         </div>
     </div>
 </header>

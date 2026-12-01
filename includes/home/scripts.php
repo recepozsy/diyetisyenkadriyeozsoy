@@ -34,47 +34,21 @@
         });
     }
 
-    // ── İletişim formu ────────────────────────────────────────
-    var contactForm = document.getElementById('contact-form');
-    if (!contactForm) return;
-
-    contactForm.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        var form = this;
-        var button = document.getElementById('contact-submit-btn');
-        var box = document.getElementById('contact-response-message');
-        var originalText = button.textContent;
-
-        var payload = {};
-        ['name', 'phone', 'email', 'subject', 'message', 'website'].forEach(function (k) {
-            var el = form.querySelector('[name="' + k + '"]');
-            payload[k] = el ? el.value : '';
-        });
-
-        button.disabled = true;
-        button.textContent = 'Gönderiliyor...';
-        box.className = 'hidden rounded-xl p-4 text-sm';
-
-        try {
-            var response = await fetch('/contact-api.php', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            var result = await response.json().catch(function () { return {}; });
-            if (!response.ok || result.status !== 'success') {
-                throw new Error(result.message || 'Bir hata oluştu.');
+    // ── Gömülü randevu ekranı (DiyetTakip) ─────────────────────
+    // Widget, içerik yüksekliğini postMessage ile bildirir; iframe buna göre büyür.
+    var frame = document.getElementById('appointment-frame');
+    if (frame) {
+        var allowedOrigin;
+        try { allowedOrigin = new URL(frame.src).origin; } catch (err) { allowedOrigin = null; }
+        window.addEventListener('message', function (event) {
+            if (!allowedOrigin || event.origin !== allowedOrigin || event.source !== frame.contentWindow) return;
+            var data = event.data || {};
+            if (data.type === 'diyetakip:resize' && typeof data.height === 'number' && data.height > 0) {
+                frame.style.height = Math.min(Math.ceil(data.height), 4000) + 'px';
+            } else if (data.type === 'diyetakip:booked' && typeof window.gtag === 'function') {
+                window.gtag('event', 'randevu_olusturuldu', { method: 'diyetakip' });
             }
-            box.className = 'rounded-xl p-4 text-sm bg-emerald-50 text-emerald-900 border border-emerald-200';
-            box.textContent = result.message || 'Mesajınız başarıyla gönderildi.';
-            form.reset();
-        } catch (err) {
-            box.className = 'rounded-xl p-4 text-sm bg-rose-50 text-rose-900 border border-rose-200';
-            box.textContent = (err && err.message) || 'Bir hata oluştu. Lütfen daha sonra tekrar deneyin.';
-        } finally {
-            button.disabled = false;
-            button.textContent = originalText;
-        }
-    });
+        });
+    }
 }());
 </script>

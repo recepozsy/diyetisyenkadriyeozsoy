@@ -37,7 +37,12 @@ if (!function_exists('site')) {
                 // Google Haritalar: işletme kaydına (Google İşletme Profili) bağlanır.
                 'maps_url'      => 'https://share.google/pL9jxA2VTKuS5qsW9',
                 'maps_place'    => 'Diyetisyen Kadriye Özsoy | Fonksiyonel Tıp Diyetisyeni | Hamile - Sporcu Diyetisyeni, Efeler, Aydın',
-                'appointment_url' => '', // Harici randevu sistemi varsa linki; boşsa iletişim formuna yönlendirir
+
+                // ── Randevu (DiyetTakip) ─────────────────────────────────
+                'appointment_url'   => 'https://app.diyetakip.com/r/kadriye-ozsoy', // "Randevu Al" butonları (yeni sekmede açılır)
+                // DiyetTakip gömülebilir randevu ekranı hazır olunca adresini yazın; iletişim bölümünde
+                // randevu kartının yerine iframe olarak gösterilir. Boşsa kart + buton gösterilir.
+                'appointment_embed' => '',
 
                 'working_hours' => [
                     'Pazartesi - Cuma' => '09:00 - 18:00',
@@ -51,10 +56,6 @@ if (!function_exists('site')) {
                 // ── Görseller ────────────────────────────────────────────
                 'photo'       => '/images/kadriye-ozsoy.webp', // Hero / Hakkımda fotoğrafı
                 'og_image'    => '/images/og-image.jpg',
-
-                // ── İletişim formu (Resend) ──────────────────────────────
-                'mail_from'   => 'iletisim@diyetisyenkadriyeozsoy.com', // Resend'de doğrulanmış alan adından
-                'mail_to'     => 'dyt.kadriyeozsoy@gmail.com', // Form mesajlarının gideceği adres
             ];
             $site['maps_embed'] = 'https://maps.google.com/maps?q=' . rawurlencode($site['maps_place']) . '&z=17&hl=tr&output=embed';
         }
@@ -74,10 +75,16 @@ if (!function_exists('site')) {
         return rtrim(site('url'), '/') . '/' . ltrim($path, '/');
     }
 
-    /** Randevu butonu hedefi (harici sistem yoksa iletişim bölümü). */
+    /** Randevu butonu hedefi (harici sistem yoksa sayfadaki randevu/iletişim bölümü). */
     function appointment_href(): string
     {
-        return site('appointment_url') ?: '/#contact';
+        return site('appointment_url') ?: '/#randevu';
+    }
+
+    /** Randevu linki harici bir sistemse yeni sekmede açılması için gereken öznitelikler. */
+    function appointment_attrs(): string
+    {
+        return site('appointment_url') ? 'target="_blank" rel="noopener"' : '';
     }
 
     /** 404 sayfasını gösterip betiği sonlandırır. */
