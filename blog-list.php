@@ -257,7 +257,7 @@ include __DIR__ . '/includes/head.php';
                         <?php if ($fileUrl): ?>
                             <img src="/<?= ltrim($fileUrl, '/') ?>" alt="<?=$title?>" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
                         <?php else: ?>
-                            <span class="text-stone-400 text-lg font-medium text-center px-4"><?=$title?></span>
+                            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-berry-50"><img src="/images/apple-mark.png" alt="" width="160" height="160" class="w-16 h-16 opacity-60" loading="lazy"></div>
                         <?php endif; ?>
                     </div>
                     <div class="p-6">

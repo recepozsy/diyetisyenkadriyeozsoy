@@ -39,6 +39,8 @@ try {
                     <div class="aspect-[16/9] bg-emerald-50 overflow-hidden">
                         <?php if ($imgUrl): ?>
                         <img src="/<?= e(ltrim($imgUrl, '/')) ?>" alt="<?= e($blog['title']) ?>" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <?php else: ?>
+                        <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-berry-50"><img src="/images/apple-mark.png" alt="" width="160" height="160" class="w-16 h-16 opacity-60" loading="lazy"></div>
                         <?php endif; ?>
                     </div>
                     <div class="p-6 flex flex-col flex-1">

@@ -25,7 +25,7 @@ Diyetisyen Kadriye Özsoy'un tanıtım, hizmet ve blog web sitesi. Altyapı `kem
 
 `database.sql`, eski siteden yedeklenen **11 blog yazısını** içerir. Yazılar HTML'e çevrildi, kategorilere ayrıldı ve eski adresleri (slug) korundu. Örnek: `/insulin-direnci-nedir`.
 
-Kapak görselleri `uploads/` yolunu kullanır. **Eski sitedeki `uploads/` klasörünü yeni sitenin kök dizinine aynen kopyalayın.** Yeni yazıların görselleri panelden `images/` klasörüne yüklenir.
+Eski kapak görselleri olmadığı için yazılar **görselsiz** aktarılmıştır; görseller yönetim panelinden (Blog Düzenle) yeniden eklenebilir.
 
 ## Kurulum
 
