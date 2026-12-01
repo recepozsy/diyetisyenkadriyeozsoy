@@ -40,9 +40,9 @@ if (!function_exists('site')) {
 
                 // ── Randevu (DiyetTakip) ─────────────────────────────────
                 'appointment_url'   => 'https://app.diyetakip.com/r/kadriye-ozsoy', // "Randevu Al" butonları (yeni sekmede açılır)
-                // DiyetTakip gömülebilir randevu ekranı hazır olunca adresini yazın; iletişim bölümünde
-                // randevu kartının yerine iframe olarak gösterilir. Boşsa kart + buton gösterilir.
-                'appointment_embed' => '',
+                // DiyetTakip gömülü randevu ekranı: iletişim bölümünde iframe olarak gösterilir.
+                // Boş bırakılırsa yerine randevu kartı + "Randevu Al" butonu gösterilir.
+                'appointment_embed' => 'https://app.diyetakip.com/embed/kadriye-ozsoy?primary=047857&accent=ec008c&radius=16&font=Inter&bg=transparent',
 
                 'working_hours' => [
                     'Pazartesi - Cuma' => '09:00 - 18:00',

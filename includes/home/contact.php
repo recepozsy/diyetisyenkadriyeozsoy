@@ -81,12 +81,9 @@ $labelCls    = 'text-xs font-semibold tracking-widest uppercase text-stone-500 m
                 <!-- DiyetTakip gömülü randevu ekranı -->
                 <div id="randevu" class="scroll-mt-32 bg-white border border-stone-200 rounded-3xl shadow-sm overflow-hidden">
                     <div class="h-1 bg-gradient-to-r from-emerald-500 via-emerald-600 to-berry-500" aria-hidden="true"></div>
-                    <div class="px-6 pt-6 md:px-8 md:pt-8">
-                        <h3 class="text-xl font-bold text-stone-900">Online Randevu</h3>
-                        <p class="text-sm text-stone-600 mt-1">Size uygun gün ve saati seçerek randevunuzu hemen oluşturun.</p>
-                    </div>
+                    <!-- Başlık ve açıklama widget'ın içinde geliyor -->
                     <iframe id="appointment-frame" title="Online randevu - <?= e(site('full_name')) ?>" src="<?= e(site('appointment_embed')) ?>"
-                            class="block w-full border-0 mt-2" style="min-height:640px" loading="lazy"></iframe>
+                            class="block w-full border-0" style="min-height:700px" loading="lazy"></iframe>
                     <p class="px-6 pb-5 md:px-8 text-xs text-stone-500">Randevu ekranı açılmıyor mu?
                         <a href="<?= e(site('appointment_url') ?: site('appointment_embed')) ?>" target="_blank" rel="noopener" class="font-semibold text-emerald-700 hover:underline">Yeni sekmede açın →</a></p>
                 </div>

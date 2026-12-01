@@ -45,6 +45,7 @@
             var data = event.data || {};
             if (data.type === 'diyetakip:resize' && typeof data.height === 'number' && data.height > 0) {
                 frame.style.height = Math.min(Math.ceil(data.height), 4000) + 'px';
+                frame.style.minHeight = '0'; // ilk ölçümden sonra gerçek yüksekliği kullan
             } else if (data.type === 'diyetakip:booked' && typeof window.gtag === 'function') {
                 window.gtag('event', 'randevu_olusturuldu', { method: 'diyetakip' });
             }
