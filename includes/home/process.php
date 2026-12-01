@@ -1,6 +1,6 @@
 <section id="surec" class="relative py-16 lg:py-24 bg-emerald-900 text-white overflow-hidden">
     <div class="absolute -top-32 -right-32 w-[32rem] h-[32rem] rounded-full bg-emerald-600/30 blur-3xl pointer-events-none" aria-hidden="true"></div>
-    <div class="absolute -bottom-40 -left-24 w-[28rem] h-[28rem] rounded-full bg-amber-400/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute -bottom-40 -left-24 w-[28rem] h-[28rem] rounded-full bg-berry-500/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
     <div class="container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative">
         <div class="max-w-2xl">

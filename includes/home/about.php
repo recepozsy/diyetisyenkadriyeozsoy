@@ -36,7 +36,7 @@
                     İlk ve orta öğrenimini Aydın'da tamamlayan <?= e(site('name')) ?>, 2016 yılında <strong class="font-semibold">Ege Üniversitesi Sağlık Bilimleri Fakültesi Beslenme ve Diyetetik</strong> bölümünden diyetisyen olarak mezun oldu. Bugün Aydın Efeler'deki ofisinde ve online olarak danışanlarına hizmet vermektedir.
                 </p>
 
-                <p class="mt-8 p-6 border-l-4 border-emerald-500 bg-emerald-50/70 rounded-r-2xl text-base sm:text-lg leading-relaxed text-stone-700">
+                <p class="mt-8 p-6 border-l-4 border-berry-500 bg-berry-50/70 rounded-r-2xl text-base sm:text-lg leading-relaxed text-stone-700">
                     2022 yılında <strong class="font-semibold text-stone-900">Fonksiyonel Tıp Akademisi</strong>'nin Fonksiyonel Tıp Diyetisyenliği eğitimini tamamladı. Danışanlarını fonksiyonel beslenme bakış açısıyla, sorunun kökenine odaklanarak değerlendirmektedir.
                 </p>
 

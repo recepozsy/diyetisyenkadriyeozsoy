@@ -43,7 +43,7 @@ try {
                     </div>
                     <div class="p-6 flex flex-col flex-1">
                         <?php if (!empty($blog['category_name'])): ?>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700"><?= e($blog['category_name']) ?></span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-berry-700"><?= e($blog['category_name']) ?></span>
                         <?php endif; ?>
                         <h3 class="mt-2 text-xl font-bold text-stone-900 leading-snug"><?= e($blog['title']) ?></h3>
                         <p class="mt-3 text-stone-600 text-[15px] leading-relaxed line-clamp-3"><?= e($summary) ?></p>

@@ -44,7 +44,7 @@ $meta = [
     <!-- Çağrı -->
     <section class="py-16 lg:py-20">
         <div class="container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-            <div class="rounded-[2rem] bg-gradient-to-br from-amber-50 to-emerald-50 border border-emerald-100 p-8 md:p-12 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
+            <div class="rounded-[2rem] bg-gradient-to-br from-berry-50 to-emerald-50 border border-berry-100 p-8 md:p-12 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
                 <div class="max-w-xl">
                     <h2 class="text-2xl md:text-3xl font-extrabold text-stone-900">Hangi hizmetin size uygun olduğundan emin değil misiniz?</h2>
                     <p class="mt-3 text-stone-600">Kısa bir ön görüşmeyle ihtiyaçlarınızı birlikte değerlendirelim.</p>

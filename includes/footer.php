@@ -9,7 +9,8 @@ try {
     $footer_categories = [];
 }
 ?>
-<footer class="bg-emerald-950 text-emerald-100/80 pt-16 pb-8">
+<footer class="relative bg-emerald-950 text-emerald-100/80 pt-16 pb-8">
+    <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-berry-500" aria-hidden="true"></div>
     <div class="container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 

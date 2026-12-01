@@ -131,7 +131,7 @@ $navItems = [
     <div id="search-modal-overlay" class="absolute inset-0 backdrop-blur-sm transition-colors duration-300" style="background:rgba(12,32,24,0);"></div>
 
     <div id="search-modal-content" class="relative z-10 w-full max-w-xl mx-4 bg-white rounded-3xl shadow-2xl overflow-hidden transition duration-300" style="opacity:0; transform:scale(0.94) translateY(-12px);">
-        <div class="h-1 bg-gradient-to-r from-emerald-500 via-emerald-700 to-amber-400"></div>
+        <div class="h-1 bg-gradient-to-r from-emerald-500 via-emerald-700 to-berry-500"></div>
         <div class="p-6 sm:p-8">
             <button id="search-modal-close" type="button" class="absolute top-5 right-5 w-10 h-10 flex items-center justify-center rounded-full border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100" aria-label="Kapat">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>

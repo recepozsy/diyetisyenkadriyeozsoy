@@ -20,7 +20,7 @@ $faqs = [
                 <details class="group py-5">
                     <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-stone-900 text-lg [&::-webkit-details-marker]:hidden">
                         <?= e($q) ?>
-                        <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-emerald-50 text-emerald-700 transition-transform group-open:rotate-45" aria-hidden="true">
+                        <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-berry-50 text-berry-700 transition-transform group-open:rotate-45" aria-hidden="true">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
                         </span>
                     </summary>

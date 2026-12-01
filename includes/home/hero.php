@@ -2,7 +2,7 @@
 <section id="home" class="relative overflow-hidden bg-gradient-to-b from-emerald-50/70 via-stone-50 to-stone-50">
     <!-- Dekoratif arka plan -->
     <div class="absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-emerald-200/30 blur-3xl pointer-events-none" aria-hidden="true"></div>
-    <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] rounded-full bg-amber-200/30 blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] rounded-full bg-berry-200/30 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
     <div class="container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative">
         <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-12 lg:gap-16 items-center pt-12 pb-16 lg:pt-20 lg:pb-24">
@@ -10,13 +10,13 @@
             <!-- Metin -->
             <div class="text-center lg:text-left">
                 <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-white text-emerald-800 border border-emerald-100 rounded-full text-xs font-semibold uppercase tracking-wider shadow-sm animate-fade-in-up">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                    <span class="w-2 h-2 rounded-full bg-berry-500" aria-hidden="true"></span>
                     <?= e(site('title')) ?> · Yüz yüze &amp; Online
                 </span>
 
                 <h1 class="hero-headline text-stone-900 mt-6 animate-fade-in-up delay-100">
                     Sağlıklı beslenme,<br class="hidden sm:block">
-                    <span class="text-emerald-700">size özel</span> bir yolculuk.
+                    <span class="text-emerald-700 underline decoration-berry-500 decoration-[0.12em] underline-offset-[0.18em]">size özel</span> bir yolculuk.
                 </h1>
 
                 <p class="hero-description text-stone-600 font-serif mt-6 max-w-xl mx-auto lg:mx-0 animate-fade-in-up delay-200">
@@ -45,7 +45,7 @@
                         <span class="text-sm font-semibold text-stone-800 leading-snug">Kişiye özel program</span>
                     </li>
                     <li class="flex items-center gap-3 p-4 bg-white/80 backdrop-blur rounded-2xl border border-stone-200/70">
-                        <span class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-amber-100 text-amber-700" aria-hidden="true">
+                        <span class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-berry-50 text-berry-700" aria-hidden="true">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                         </span>
                         <span class="text-sm font-semibold text-stone-800 leading-snug">Online görüşme imkânı</span>

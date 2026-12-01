@@ -30,7 +30,7 @@
     }
     .eyebrow::before {
         content: "";
-        @apply inline-block w-6 h-0.5 rounded-full bg-emerald-500;
+        @apply inline-block w-6 h-0.5 rounded-full bg-berry-500;
     }
 
     /* Butonlar */
@@ -71,7 +71,7 @@
     .article-content li { @apply mb-2 leading-7; }
     .article-content img { @apply rounded-xl max-w-full my-8 mx-auto block; }
     .article-content a { @apply text-emerald-700 underline underline-offset-4 hover:text-emerald-900; }
-    .article-content blockquote { @apply border-l-4 border-emerald-500 pl-5 italic text-stone-500 my-8; }
+    .article-content blockquote { @apply border-l-4 border-berry-400 pl-5 italic text-stone-500 my-8; }
     .article-content table { @apply w-full border-collapse my-6 text-sm; }
     .article-content th,
     .article-content td { @apply border border-stone-200 px-3 py-2 text-left; }
