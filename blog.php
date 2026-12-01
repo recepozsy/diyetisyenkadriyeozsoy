@@ -22,7 +22,7 @@ try {
 
     $title = htmlspecialchars($blog['title']);
     $date = date('Y-m-d', strtotime($blog['created_at']));
-    $fileUrl = htmlspecialchars($blog['main_image']);
+    $fileUrl = htmlspecialchars($blog['main_image'] ?? '');
     $categoryName = htmlspecialchars($blog['category_name'] ?? 'Genel');
     // Veritabanındaki içerik CKEditor'den geldiği için HTML olarak doğrudan basılacak.
     $contentHtml = $blog['content'];
@@ -71,15 +71,11 @@ include __DIR__ . '/includes/head.php';
 <?php
 // Dinamik badge renkleri (isimden bağımsız, sırayla atanacak)
 $badgeColors = [
-        'bg-emerald-100 text-emerald-700 ring-emerald-600/20',
-        'bg-green-100 text-green-700 ring-green-600/20',
-        'bg-purple-100 text-purple-700 ring-purple-600/20',
-        'bg-amber-100 text-amber-700 ring-amber-600/20',
-        'bg-rose-100 text-rose-700 ring-rose-600/20',
-        'bg-indigo-100 text-indigo-700 ring-indigo-600/20',
-        'bg-emerald-100 text-emerald-700 ring-emerald-600/20',
-        'bg-sky-100 text-sky-700 ring-sky-600/20',
-        'bg-fuchsia-100 text-fuchsia-700 ring-fuchsia-600/20'
+        'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
+        'bg-berry-50 text-berry-700 ring-berry-600/20',
+        'bg-amber-50 text-amber-800 ring-amber-600/20',
+        'bg-lime-50 text-lime-800 ring-lime-600/20',
+        'bg-stone-100 text-stone-700 ring-stone-500/20',
 ];
 $catId = $blog['category_id'] ?? 0;
 $colorClass = $badgeColors[$catId % count($badgeColors)];
@@ -111,7 +107,7 @@ $colorClass = $badgeColors[$catId % count($badgeColors)];
                     <!-- 56.25% = tam 16:9 oran -->
                     <div class="relative w-full" style="padding-bottom: 56.25%;">
                         <img
-                            src="<?=$fileUrl?>"
+                            src="/<?= ltrim($fileUrl, '/') ?>"
                             alt="<?=$title?>"
                             class="absolute inset-0 w-full h-full object-cover object-center"
                             style="transition: transform 0.6s ease;"
@@ -145,7 +141,7 @@ $colorClass = $badgeColors[$catId % count($badgeColors)];
                         $rTitle = htmlspecialchars($rblog['title']);
                         $rSlug = htmlspecialchars($rblog['slug']);
                         $rDate = date('Y-m-d', strtotime($rblog['created_at']));
-                        $rFileUrl = htmlspecialchars($rblog['main_image']);
+                        $rFileUrl = htmlspecialchars($rblog['main_image'] ?? '');
                         if ($rFileUrl && str_starts_with($rFileUrl, 'images/')) {
                             $thumbUrl = str_replace('images/', '/images/thumbnail/', $rFileUrl);
                             // Yalnızca thumbnail mevcutsa küçük resmi kullan, eski resimler için orijinalini koru
@@ -162,7 +158,7 @@ $colorClass = $badgeColors[$catId % count($badgeColors)];
                         <article class="blog-post bg-white rounded-2xl shadow-lg overflow-hidden hover-lift border border-stone-100 cursor-pointer" onclick="window.location.href='/<?=$rSlug?>'">
                             <div class="h-48 bg-stone-100 flex items-center justify-center overflow-hidden">
                                 <?php if ($rFileUrl): ?>
-                                    <img src="<?=$rFileUrl?>" alt="<?=$rTitle?>" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+                                    <img src="/<?= ltrim($rFileUrl, '/') ?>" alt="<?=$rTitle?>" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
                                 <?php else: ?>
                                     <span class="text-stone-400 text-lg font-medium text-center px-4"><?=$rTitle?></span>
                                 <?php endif; ?>

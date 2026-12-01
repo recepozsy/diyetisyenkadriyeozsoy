@@ -228,7 +228,7 @@ include __DIR__ . '/includes/head.php';
                 $date = date('Y-m-d', strtotime($blog['created_at']));
 
                 // Use thumbnail for the list view
-                $fileUrl = htmlspecialchars($blog['main_image']);
+                $fileUrl = htmlspecialchars($blog['main_image'] ?? '');
                 if ($fileUrl && str_starts_with($fileUrl, 'images/')) {
                     $thumbUrl = str_replace('images/', '/images/thumbnail/', $fileUrl);
                     // Sadece thumbnail dosyası gerçekten varsa (eski bloglar için) onu kullan, yoksa orijinalini kullanmaya devam et
@@ -243,23 +243,19 @@ include __DIR__ . '/includes/head.php';
                 <?php
                 // Dinamik badge renkleri (isimden bağımsız, sırayla atanacak)
                 $badgeColors = [
-                        'bg-emerald-100 text-emerald-700 ring-emerald-600/20',
-                        'bg-green-100 text-green-700 ring-green-600/20',
-                        'bg-purple-100 text-purple-700 ring-purple-600/20',
-                        'bg-amber-100 text-amber-700 ring-amber-600/20',
-                        'bg-rose-100 text-rose-700 ring-rose-600/20',
-                        'bg-indigo-100 text-indigo-700 ring-indigo-600/20',
-                        'bg-emerald-100 text-emerald-700 ring-emerald-600/20',
-                        'bg-sky-100 text-sky-700 ring-sky-600/20',
-                        'bg-fuchsia-100 text-fuchsia-700 ring-fuchsia-600/20'
-                ];
+        'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
+        'bg-berry-50 text-berry-700 ring-berry-600/20',
+        'bg-amber-50 text-amber-800 ring-amber-600/20',
+        'bg-lime-50 text-lime-800 ring-lime-600/20',
+        'bg-stone-100 text-stone-700 ring-stone-500/20',
+];
                 $catId = $blog['category_id'] ?? 0;
                 $colorClass = $badgeColors[$catId % count($badgeColors)];
                 ?>
                 <article class="blog-post bg-white rounded-2xl shadow-lg overflow-hidden hover-lift border border-stone-100 cursor-pointer" onclick="window.location.href='/<?=$slug?>'">
                     <div class="h-48 bg-stone-100 flex items-center justify-center overflow-hidden">
                         <?php if ($fileUrl): ?>
-                            <img src="<?=$fileUrl?>" alt="<?=$title?>" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+                            <img src="/<?= ltrim($fileUrl, '/') ?>" alt="<?=$title?>" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
                         <?php else: ?>
                             <span class="text-stone-400 text-lg font-medium text-center px-4"><?=$title?></span>
                         <?php endif; ?>

@@ -30,7 +30,7 @@ $labelCls    = 'text-xs font-semibold tracking-widest uppercase text-stone-500 m
 
                     <?php if (site('email')): ?>
                     <a href="mailto:<?= e(site('email')) ?>" class="<?= $contactCard ?> hover:border-emerald-300 hover:shadow-md transition">
-                        <span class="<?= $iconBox ?> bg-violet-50 text-violet-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/></svg></span>
+                        <span class="<?= $iconBox ?> bg-berry-50 text-berry-700"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/></svg></span>
                         <span class="min-w-0"><span class="block <?= $labelCls ?>">E-posta</span><span class="block text-lg font-semibold text-stone-900 break-all"><?= e(site('email')) ?></span></span>
                     </a>
                     <?php endif; ?>

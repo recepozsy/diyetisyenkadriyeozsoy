@@ -21,6 +21,12 @@ Diyetisyen Kadriye Özsoy'un tanıtım, hizmet ve blog web sitesi. Altyapı `kem
 
 **Hakkımda metni** (`includes/home/about.php`) taslaktır; mezuniyet, deneyim ve sertifika bilgileriyle kişiselleştirilmelidir. SSS soruları `includes/home/faq.php` içindedir.
 
+## Önceki siteden aktarılan blog yazıları
+
+`database.sql`, eski siteden yedeklenen **11 blog yazısını** içerir. Yazılar HTML'e çevrildi, kategorilere ayrıldı ve eski adresleri (slug) korundu. Örnek: `/insulin-direnci-nedir`.
+
+Kapak görselleri `uploads/` yolunu kullanır. **Eski sitedeki `uploads/` klasörünü yeni sitenin kök dizinine aynen kopyalayın.** Yeni yazıların görselleri panelden `images/` klasörüne yüklenir.
+
 ## Kurulum
 
 1. `includes/config.example.php` → `includes/config.php` olarak kopyalayın; veritabanı bilgilerini ve Resend API anahtarını girin.
