@@ -17,6 +17,7 @@ $meta = [
         'name'      => site('full_name'),
         'url'       => site_url('/'),
         'image'     => site_url(site('og_image')),
+        'logo'      => site_url('/images/logo.png'),
         'telephone' => site('phone_raw') ?: null,
         'email'     => site('email') ?: null,
         'address'   => site('address') ? ['@type' => 'PostalAddress', 'streetAddress' => site('address'), 'addressLocality' => site('city'), 'addressCountry' => 'TR'] : null,

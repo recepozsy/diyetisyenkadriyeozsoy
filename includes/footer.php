@@ -15,11 +15,8 @@ try {
 
             <!-- Marka -->
             <div>
-                <a href="/" class="flex items-center gap-3">
-                    <span class="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-600 text-white" aria-hidden="true">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-                    </span>
-                    <span class="text-lg font-extrabold text-white"><?= e(site('name')) ?></span>
+                <a href="/" class="inline-flex items-center justify-center p-3 rounded-3xl bg-white shadow-lg shadow-black/10" aria-label="<?= e(site('full_name')) ?> - Ana Sayfa">
+                    <img src="/images/logo-sm.webp" alt="<?= e(site('full_name')) ?> logosu" width="320" height="314" class="h-24 w-auto" loading="lazy">
                 </a>
                 <p class="mt-5 text-sm leading-relaxed">Bilimsel temelli, sürdürülebilir ve size özel beslenme planlarıyla sağlıklı yaşam yolculuğunuzda yanınızdayım.</p>
                 <?php if (site('instagram')): ?>

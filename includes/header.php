@@ -57,14 +57,9 @@ $navItems = [
     <div class="container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-3">
         <div class="flex justify-between items-center gap-4">
             <!-- Logo -->
-            <a href="/" class="flex items-center gap-3 min-w-0" aria-label="<?= e(site('full_name')) ?> - Ana Sayfa">
-                <span class="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-700 text-white shadow-md shadow-emerald-700/20" aria-hidden="true">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-                </span>
-                <span class="leading-tight">
-                    <span class="block text-base sm:text-lg font-extrabold tracking-tight text-stone-900 truncate"><?= e(site('name')) ?></span>
-                    <span class="hidden sm:block text-xs font-medium text-emerald-700"><?= e(site('tagline')) ?></span>
-                </span>
+            <a href="/" class="flex items-center gap-4 min-w-0 shrink-0" aria-label="<?= e(site('full_name')) ?> - Ana Sayfa">
+                <img src="/images/logo-sm.webp" alt="<?= e(site('full_name')) ?> logosu" width="320" height="314" class="h-14 sm:h-16 lg:h-20 w-auto">
+                <span class="hidden xl:block pl-4 border-l border-stone-200 text-xs font-medium leading-snug text-stone-500 max-w-[11rem]"><?= e(site('tagline')) ?></span>
             </a>
 
             <!-- Masaüstü menü -->

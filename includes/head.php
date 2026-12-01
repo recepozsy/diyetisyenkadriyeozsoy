@@ -32,7 +32,10 @@ $cssFile         = dirname(__DIR__) . '/css/tailwind.css';
     <meta name="robots" content="<?= e($meta['robots']) ?>">
 <?php endif; ?>
     <meta name="theme-color" content="#047857">
-    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/icon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/images/icon-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/images/icon-512.png" type="image/png" sizes="512x512">
+    <link rel="apple-touch-icon" href="/images/icon-180.png">
 
     <!-- Open Graph -->
     <meta property="og:type" content="<?= e($metaType) ?>">

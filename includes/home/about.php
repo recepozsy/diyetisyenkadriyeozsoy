@@ -10,7 +10,7 @@
                     <img src="<?= e(site('photo')) ?>" alt="<?= e(site('full_name')) ?>" class="absolute inset-0 w-full h-full object-cover" style="object-position:center 20%;" loading="lazy">
                     <?php else: ?>
                     <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 text-emerald-800 bg-[radial-gradient(circle_at_30%_20%,#d1fae5,transparent_60%),radial-gradient(circle_at_80%_90%,#fde68a,transparent_55%)]">
-                        <span class="flex items-center justify-center w-28 h-28 rounded-full bg-white/80 text-4xl font-extrabold shadow-lg" aria-hidden="true">KÖ</span>
+                        <img src="/images/logo.webp" alt="" width="800" height="784" class="w-3/5 h-auto drop-shadow-sm" loading="lazy">
                         <span class="font-serif italic text-lg">“Sağlık tabakta başlar.”</span>
                     </div>
                     <?php endif; ?>
