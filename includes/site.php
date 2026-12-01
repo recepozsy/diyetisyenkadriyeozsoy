@@ -20,7 +20,7 @@ if (!function_exists('site')) {
                 'full_name'   => 'Diyetisyen Kadriye Özsoy',
                 'title'       => 'Diyetisyen',
                 'tagline'     => 'Kişiye Özel Beslenme ve Diyet Danışmanlığı',
-                'description' => 'Diyetisyen Kadriye Özsoy ile kişiye özel beslenme programları, sağlıklı kilo yönetimi, hastalıklarda beslenme ve online diyet danışmanlığı.',
+                'description' => 'Aydın Efeler\'de Diyetisyen Kadriye Özsoy ile kişiye özel beslenme programları, sağlıklı kilo yönetimi, diyabet ve insülin direncinde beslenme, fonksiyonel beslenme ve online diyet danışmanlığı.',
 
                 // ── Alan adı (sonunda / olmadan) ─────────────────────────
                 'url'         => 'https://diyetisyenkadriyeozsoy.com',
@@ -30,11 +30,14 @@ if (!function_exists('site')) {
                 'phone_raw'     => '+905000000000',        // tel: bağlantısı için
                 'whatsapp'      => '905000000000',         // wa.me için (başında + olmadan)
                 'email'         => 'info@diyetisyenkadriyeozsoy.com',
-                'instagram'     => 'diyetisyenkadriyeozsoy', // @ olmadan kullanıcı adı
-                'address'       => 'Adres bilgisi eklenecek',
-                'city'          => 'İzmir',
-                'maps_url'      => '',  // Google Maps paylaşım linki (ör. https://maps.app.goo.gl/...)
-                'maps_embed'    => '',  // Google Maps > Paylaş > Harita yerleştir > iframe src değeri
+                'instagram'     => '',  // @ olmadan kullanıcı adı (boşsa gizlenir)
+                'facebook'      => 'dyt.kadriyeozsoy', // facebook.com/ sonrası sayfa adı
+                'address'       => 'Cumhuriyet Mah. 1955 Sk. No:32/2, Argos Plaza Kat:2 Daire:8, 09110 Efeler/Aydın',
+                'city'          => 'Aydın',
+                // Google Maps bağlantıları (adres aramasıyla). İşletme Google Haritalar'a
+                // kayıtlıysa daha doğru konum için Paylaş > Harita yerleştir linkiyle değiştirin.
+                'maps_url'      => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('Argos Plaza, Cumhuriyet Mahallesi 1955. Sokak No:32, Efeler, Aydın'),
+                'maps_embed'    => 'https://maps.google.com/maps?q=' . rawurlencode('Argos Plaza, Cumhuriyet Mahallesi 1955. Sokak No:32, Efeler, Aydın') . '&z=16&hl=tr&output=embed',
                 'appointment_url' => '', // Harici randevu sistemi varsa linki; boşsa iletişim formuna yönlendirir
 
                 'working_hours' => [

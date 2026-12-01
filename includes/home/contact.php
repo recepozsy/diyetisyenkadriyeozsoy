@@ -42,6 +42,13 @@ $labelCls    = 'text-xs font-semibold tracking-widest uppercase text-stone-500 m
                     </a>
                     <?php endif; ?>
 
+                    <?php if (site('facebook')): ?>
+                    <a href="https://www.facebook.com/<?= e(site('facebook')) ?>/" target="_blank" rel="noopener" class="<?= $contactCard ?> hover:border-sky-300 hover:shadow-md transition">
+                        <span class="<?= $iconBox ?> bg-sky-50 text-sky-700"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8H6v4h3v12h5V12h3.64L18 8h-4V6.33C14 5.38 14.19 5 15.12 5H18V0h-3.81C10.6 0 9 1.58 9 4.62V8z"/></svg></span>
+                        <span class="min-w-0"><span class="block <?= $labelCls ?>">Facebook</span><span class="block text-lg font-semibold text-stone-900 break-all"><?= e(site('full_name')) ?></span></span>
+                    </a>
+                    <?php endif; ?>
+
                     <div class="grid sm:grid-cols-2 gap-3">
                         <?php if (site('address')): ?>
                         <div class="flex items-start gap-4 bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">

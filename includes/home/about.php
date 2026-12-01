@@ -27,24 +27,23 @@
                 </div>
             </div>
 
-            <!-- Metin
-                 NOT: Aşağıdaki metin taslaktır. Mezun olunan üniversite, deneyim yılı,
-                 çalışılan kurumlar ve sertifikalarla kişiselleştirilmelidir. -->
+            <!-- Metin -->
             <div class="max-w-prose min-w-0">
                 <span class="eyebrow">Hakkımda</span>
                 <h2 class="mt-3 text-3xl lg:text-4xl font-extrabold tracking-tight text-stone-900"><?= e(site('full_name')) ?> Kimdir?</h2>
 
                 <p class="mt-6 text-lg sm:text-xl leading-relaxed text-stone-800">
-                    Beslenme ve Diyetetik alanında eğitimini tamamlayan <?= e(site('name')) ?>; <strong class="font-semibold">sağlıklı kilo yönetimi, hastalıklarda beslenme, gebelik ve emzirme dönemi, çocuk ve ergen beslenmesi</strong> ile <strong class="font-semibold">sporcu beslenmesi</strong> alanlarında danışanlarına destek olmaktadır.
+                    İlk ve orta öğrenimini Aydın'da tamamlayan <?= e(site('name')) ?>, 2016 yılında <strong class="font-semibold">Ege Üniversitesi Sağlık Bilimleri Fakültesi Beslenme ve Diyetetik</strong> bölümünden diyetisyen olarak mezun oldu. Bugün Aydın Efeler'deki ofisinde ve online olarak danışanlarına hizmet vermektedir.
                 </p>
 
                 <p class="mt-8 p-6 border-l-4 border-emerald-500 bg-emerald-50/70 rounded-r-2xl text-base sm:text-lg leading-relaxed text-stone-700">
-                    Her bireyin metabolizması, yaşam koşulları ve alışkanlıkları farklıdır. Bu nedenle hazır listeler yerine; kan tahlilleriniz, vücut analiziniz, günlük rutininiz ve sevdiğiniz yiyecekler dikkate alınarak <strong class="font-semibold text-stone-900">size özel</strong> bir beslenme planı oluşturuyorum.
+                    2022 yılında <strong class="font-semibold text-stone-900">Fonksiyonel Tıp Akademisi</strong>'nin Fonksiyonel Tıp Diyetisyenliği eğitimini tamamladı. Danışanlarını fonksiyonel beslenme bakış açısıyla, sorunun kökenine odaklanarak değerlendirmektedir.
                 </p>
 
                 <div class="mt-8 space-y-5 font-serif text-lg leading-relaxed text-stone-600">
-                    <p>Amacım yalnızca kısa sürede kilo verdirmek değil; kalıcı beslenme alışkanlıkları kazanmanızı, besinlerle barışık bir ilişki kurmanızı ve ulaştığınız sonucu uzun vadede korumanızı sağlamak.</p>
-                    <p>Danışmanlık sürecinde düzenli kontroller ve ölçümlerle ilerlemenizi birlikte takip ediyor, ihtiyaç duydukça programınızı güncelliyorum. Görüşmeleri ister ofiste yüz yüze, ister bulunduğunuz yerden online olarak gerçekleştirebiliyoruz.</p>
+                    <p>Üniversiteye 2012 yılında İzmir Şifa Üniversitesi Beslenme ve Diyetetik bölümünde burslu olarak başladı. Öğrenimi süresince İzmir Karabağlar Toplum Sağlığı Merkezi, Bornova Üniversite Hastanesi, Behçet Uz Çocuk Hastanesi ve bir toplu beslenme kuruluşunda stajlarını tamamladı.</p>
+                    <p>Mezuniyetinin ardından üç yılı aşkın süre Reformfit Sağlıklı Yaşam Spor ve Diyet Merkezi'nde diyetisyen olarak çalıştı; ardından kendi ofisini açtı.</p>
+                    <p>Zayıflama ve kilo alma diyetleri, diyabet (Tip 1 – Tip 2) ve karbonhidrat sayımı, insülin direnci, tiroid hastalıkları, gebelik ve menopoz dönemi, çocuk ve ergen beslenmesi, sporcu beslenmesi ve yeme bozuklukları başlıca çalışma alanları arasındadır. Her danışanı için tahlil sonuçları, yaşam tarzı ve beslenme alışkanlıklarını dikkate alarak kişiye özel programlar hazırlar.</p>
                 </div>
 
                 <ul class="mt-10 grid sm:grid-cols-2 gap-4">

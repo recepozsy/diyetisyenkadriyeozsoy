@@ -28,6 +28,12 @@ try {
                     @<?= e(site('instagram')) ?>
                 </a>
                 <?php endif; ?>
+                <?php if (site('facebook')): ?>
+                <a href="https://www.facebook.com/<?= e(site('facebook')) ?>/" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-700 hover:border-emerald-400 hover:text-white transition text-sm">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8H6v4h3v12h5V12h3.64L18 8h-4V6.33C14 5.38 14.19 5 15.12 5H18V0h-3.81C10.6 0 9 1.58 9 4.62V8z"/></svg>
+                    Facebook
+                </a>
+                <?php endif; ?>
             </div>
 
             <!-- Site haritası -->
