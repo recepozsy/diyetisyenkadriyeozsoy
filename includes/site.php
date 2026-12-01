@@ -26,11 +26,11 @@ if (!function_exists('site')) {
                 'url'         => 'https://diyetisyenkadriyeozsoy.com',
 
                 // ── İletişim ─────────────────────────────────────────────
-                'phone'         => '+90 500 000 00 00',   // Görünen format
-                'phone_raw'     => '+905000000000',        // tel: bağlantısı için
-                'whatsapp'      => '905000000000',         // wa.me için (başında + olmadan)
-                'email'         => 'info@diyetisyenkadriyeozsoy.com',
-                'instagram'     => '',  // @ olmadan kullanıcı adı (boşsa gizlenir)
+                'phone'         => '+90 546 804 13 64',   // Görünen format
+                'phone_raw'     => '+905468041364',        // tel: bağlantısı için
+                'whatsapp'      => '905468041364',         // wa.me için (başında + olmadan)
+                'email'         => 'dyt.kadriyeozsoy@gmail.com',
+                'instagram'     => 'dyt.kadriyeozsoy', // @ olmadan kullanıcı adı (boşsa gizlenir)
                 'facebook'      => 'dyt.kadriyeozsoy', // facebook.com/ sonrası sayfa adı
                 'address'       => 'Cumhuriyet Mah. 1955 Sk. No:32/2, Argos Plaza Kat:2 Daire:8, 09110 Efeler/Aydın',
                 'city'          => 'Aydın',
@@ -55,7 +55,7 @@ if (!function_exists('site')) {
 
                 // ── İletişim formu (Resend) ──────────────────────────────
                 'mail_from'   => 'iletisim@diyetisyenkadriyeozsoy.com', // Resend'de doğrulanmış alan adından
-                'mail_to'     => 'info@diyetisyenkadriyeozsoy.com',
+                'mail_to'     => 'dyt.kadriyeozsoy@gmail.com', // Form mesajlarının gideceği adres
             ];
         }
 

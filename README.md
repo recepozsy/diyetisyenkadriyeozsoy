@@ -15,7 +15,7 @@ Diyetisyen Kadriye Özsoy'un tanıtım, hizmet ve blog web sitesi. Altyapı `kem
 
 İsim, telefon, WhatsApp, e-posta, Instagram, adres, Google Maps, çalışma saatleri, Google Analytics ve alan adı **tek dosyadan** yönetilir. Bir alanı boş (`''`) bırakırsanız ilgili buton sitede gizlenir.
 
-> **Yayına almadan önce doldurulacaklar:** telefon / WhatsApp numarası (şu an `+90 500 000 00 00` yer tutucu), e-posta, Instagram kullanıcı adı, adres, harita linkleri, alan adı.
+> **Not:** İletişim formu e-postaları Resend üzerinden `mail_from` adresinden gönderilir; bu adresin alan adı (`diyetisyenkadriyeozsoy.com`) Resend panelinde doğrulanmalıdır. Mesajlar `mail_to` adresine (Gmail) iletilir.
 
 **Fotoğraf:** `images/kadriye-ozsoy.webp` adıyla dikey (4:5) bir fotoğraf yükleyin. Dosya yokken hero ve Hakkımda bölümlerinde dekoratif bir görsel gösterilir.
 
