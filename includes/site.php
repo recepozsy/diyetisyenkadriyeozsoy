@@ -34,10 +34,9 @@ if (!function_exists('site')) {
                 'facebook'      => 'dyt.kadriyeozsoy', // facebook.com/ sonrası sayfa adı
                 'address'       => 'Cumhuriyet Mah. 1955 Sk. No:32/2, Argos Plaza Kat:2 Daire:8, 09110 Efeler/Aydın',
                 'city'          => 'Aydın',
-                // Google Maps bağlantıları (adres aramasıyla). İşletme Google Haritalar'a
-                // kayıtlıysa daha doğru konum için Paylaş > Harita yerleştir linkiyle değiştirin.
-                'maps_url'      => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('Argos Plaza, Cumhuriyet Mahallesi 1955. Sokak No:32, Efeler, Aydın'),
-                'maps_embed'    => 'https://maps.google.com/maps?q=' . rawurlencode('Argos Plaza, Cumhuriyet Mahallesi 1955. Sokak No:32, Efeler, Aydın') . '&z=16&hl=tr&output=embed',
+                // Google Haritalar: işletme kaydına (Google İşletme Profili) bağlanır.
+                'maps_url'      => 'https://share.google/pL9jxA2VTKuS5qsW9',
+                'maps_place'    => 'Diyetisyen Kadriye Özsoy | Fonksiyonel Tıp Diyetisyeni | Hamile - Sporcu Diyetisyeni, Efeler, Aydın',
                 'appointment_url' => '', // Harici randevu sistemi varsa linki; boşsa iletişim formuna yönlendirir
 
                 'working_hours' => [
@@ -57,6 +56,7 @@ if (!function_exists('site')) {
                 'mail_from'   => 'iletisim@diyetisyenkadriyeozsoy.com', // Resend'de doğrulanmış alan adından
                 'mail_to'     => 'dyt.kadriyeozsoy@gmail.com', // Form mesajlarının gideceği adres
             ];
+            $site['maps_embed'] = 'https://maps.google.com/maps?q=' . rawurlencode($site['maps_place']) . '&z=17&hl=tr&output=embed';
         }
 
         return $key === null ? $site : ($site[$key] ?? '');
