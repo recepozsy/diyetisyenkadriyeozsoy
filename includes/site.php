@@ -51,7 +51,7 @@ if (!function_exists('site')) {
                 ],
 
                 // ── Analitik ─────────────────────────────────────────────
-                'ga_id'       => '',   // Google Analytics ölçüm kimliği (ör. G-XXXXXXX)
+                'ga_id'       => 'G-0DCV5KXFKS', // Google Analytics ölçüm kimliği (ör. G-XXXXXXX)
 
                 // ── Görseller ────────────────────────────────────────────
                 'photo'       => '/images/kadriye-ozsoy.webp', // Hero / Hakkımda fotoğrafı
