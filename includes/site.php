@@ -54,7 +54,10 @@ if (!function_exists('site')) {
                 'ga_id'       => 'G-0DCV5KXFKS', // Google Analytics ölçüm kimliği (ör. G-XXXXXXX)
 
                 // ── Görseller ────────────────────────────────────────────
-                'photo'       => '/images/kadriye-ozsoy.webp', // Hero / Hakkımda fotoğrafı
+                'photo'       => '/images/kadriye-ozsoy.webp',
+                'photo_sm'    => '/images/kadriye-ozsoy-sm.webp',
+                'about_photo' => '/images/kadriye-ozsoy-ofis.webp',
+                'about_photo_sm' => '/images/kadriye-ozsoy-ofis-sm.webp',
                 'og_image'    => '/images/og-image.jpg',
             ];
             $site['maps_embed'] = 'https://maps.google.com/maps?q=' . rawurlencode($site['maps_place']) . '&z=17&hl=tr&output=embed';

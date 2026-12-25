@@ -1,4 +1,4 @@
-<?php $hasPhoto = asset_exists(site('photo')); ?>
+<?php $hasPhoto = asset_exists(site('about_photo')); ?>
 <section id="about" class="py-16 lg:py-24 bg-white">
     <div class="container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
@@ -7,7 +7,13 @@
             <div class="lg:sticky lg:top-32 w-full max-w-sm mx-auto lg:max-w-none">
                 <div class="relative aspect-[4/5] rounded-3xl overflow-hidden bg-emerald-50 shadow-xl shadow-stone-900/10">
                     <?php if ($hasPhoto): ?>
-                    <img src="<?= e(site('photo')) ?>" alt="<?= e(site('full_name')) ?>" class="absolute inset-0 w-full h-full object-cover" style="object-position:center 20%;" loading="lazy">
+                    <img src="<?= e(site('about_photo')) ?>"
+                         <?php if (asset_exists(site('about_photo_sm'))): ?>
+                         srcset="<?= e(site('about_photo_sm')) ?> 560w, <?= e(site('about_photo')) ?> 1120w"
+                         sizes="(min-width: 1536px) 560px, (min-width: 1280px) 454px, (min-width: 1024px) 360px, (min-width: 416px) 384px, calc(100vw - 32px)"
+                         <?php endif; ?>
+                         width="1120" height="1400" alt="<?= e(site('full_name')) ?> ofisinde"
+                         class="absolute inset-0 w-full h-full object-cover" loading="lazy">
                     <?php else: ?>
                     <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 text-emerald-800 bg-[radial-gradient(circle_at_30%_20%,#d1fae5,transparent_60%),radial-gradient(circle_at_80%_90%,#fde68a,transparent_55%)]">
                         <img src="/images/logo.webp" alt="" width="800" height="784" class="w-3/5 h-auto drop-shadow-sm" loading="lazy">

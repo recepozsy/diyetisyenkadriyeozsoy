@@ -63,7 +63,13 @@
             <div class="relative w-full max-w-md mx-auto lg:max-w-none animate-fade-in-up delay-200">
                 <div class="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-emerald-900/15 <?= $hasPhoto ? 'bg-stone-100' : 'bg-gradient-to-br from-emerald-600 via-emerald-700 to-emerald-900' ?>">
                     <?php if ($hasPhoto): ?>
-                    <img src="<?= e(site('photo')) ?>" alt="<?= e(site('full_name')) ?>" class="absolute inset-0 w-full h-full object-cover" style="object-position:center 20%;" loading="eager" fetchpriority="high">
+                    <img src="<?= e(site('photo')) ?>"
+                         <?php if (asset_exists(site('photo_sm'))): ?>
+                         srcset="<?= e(site('photo_sm')) ?> 560w, <?= e(site('photo')) ?> 1120w"
+                         sizes="(min-width: 1536px) 605px, (min-width: 1280px) 490px, (min-width: 1024px) 389px, (min-width: 480px) 448px, calc(100vw - 32px)"
+                         <?php endif; ?>
+                         width="1120" height="1400" alt="<?= e(site('full_name')) ?>"
+                         class="absolute inset-0 w-full h-full object-cover" loading="eager" fetchpriority="high">
                     <?php else: ?>
                     <!-- Fotoğraf eklenene kadar gösterilen dekoratif görsel. images/ klasörüne site.php'deki 'photo' adıyla fotoğraf yükleyin. -->
                     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 500" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
@@ -88,7 +94,7 @@
                         <span class="block text-xs text-stone-500">denge var</span>
                     </span>
                 </div>
-                <div class="absolute -right-3 sm:-right-6 top-10 flex items-center gap-3 px-4 py-3 bg-white rounded-2xl shadow-xl shadow-stone-900/10 border border-stone-100">
+                <div style="top:-2rem" class="absolute -right-3 sm:-right-6 flex items-center gap-3 px-4 py-3 bg-white rounded-2xl shadow-xl shadow-stone-900/10 border border-stone-100">
                     <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-amber-100 text-xl" aria-hidden="true">📈</span>
                     <span class="text-left leading-tight">
                         <span class="block text-sm font-bold text-stone-900">Ölçülebilir</span>
