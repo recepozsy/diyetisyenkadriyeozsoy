@@ -45,7 +45,7 @@ if (!function_exists('site')) {
                 'appointment_embed' => 'https://app.diyetakip.com/embed/kadriye-ozsoy?primary=047857&accent=ec008c&radius=16&font=Inter&bg=transparent',
 
                 'working_hours' => [
-                    'Pazartesi - Cuma' => '09:00 - 18:00',
+                    'Pazartesi - Cuma' => '09:00 - 20:00',
                     'Cumartesi'        => '10:00 - 14:00',
                     'Pazar'            => 'Kapalı',
                 ],
